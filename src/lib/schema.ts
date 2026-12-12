@@ -28,7 +28,7 @@ export const workFrontmatterSchema = z.object({
     )
     .max(2, 'スクリーンショットは2枚まで'),
   links: z.object({
-    readme: z.string().url('README リンクは必須'),
+    readme: z.string().url().optional(), // 客先業務などコードを公開できない作品は省略可
     demo: z.string().url().optional(),
     article: z.string().url().optional(),
   }),
