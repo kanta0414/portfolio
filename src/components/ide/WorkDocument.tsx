@@ -64,14 +64,16 @@ export function WorkDocument({ work }: { work: Work }) {
       {/* 任意の補足本文（MDX） */}
       {hasBody && <Mdx source={work.body} />}
 
-      {/* 7. リンク */}
-      <EditorRow blankAfter={false}>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <LinkButton href={work.links.readme}>READMEを読む</LinkButton>
-          {work.links.demo && <LinkButton href={work.links.demo}>デモ</LinkButton>}
-          {work.links.article && <LinkButton href={work.links.article}>記事</LinkButton>}
-        </div>
-      </EditorRow>
+      {/* 7. リンク（コードを公開できない作品はリンクなし） */}
+      {(work.links.readme || work.links.demo || work.links.article) && (
+        <EditorRow blankAfter={false}>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {work.links.readme && <LinkButton href={work.links.readme}>READMEを読む</LinkButton>}
+            {work.links.demo && <LinkButton href={work.links.demo}>デモ</LinkButton>}
+            {work.links.article && <LinkButton href={work.links.article}>記事</LinkButton>}
+          </div>
+        </EditorRow>
+      )}
     </EditorPane>
   );
 }
